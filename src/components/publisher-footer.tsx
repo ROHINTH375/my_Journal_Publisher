@@ -125,7 +125,7 @@ export default function PublisherFooter() {
 
           <div>
             <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-gold">
-              Registered Office &amp; Admin
+              Registered Office
             </h3>
             <div className="mt-4 flex flex-col gap-2 text-sm text-ink-faint">
               <p className="text-paper">{PUBLISHER_NAME}</p>
@@ -133,9 +133,6 @@ export default function PublisherFooter() {
               <a href={`mailto:${CONTACT_EMAIL}`} className="font-mono text-xs text-gold hover:text-paper">
                 {CONTACT_EMAIL}
               </a>
-              <Link href="/admin/login/" className="mt-2 text-xs text-ink-faint hover:text-paper">
-                Book Publishing Admin &rarr;
-              </Link>
             </div>
           </div>
         </div>

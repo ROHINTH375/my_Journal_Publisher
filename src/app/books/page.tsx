@@ -123,7 +123,7 @@ function BooksCatalogInner() {
           </p>
           <p className="mx-auto mt-2 max-w-xl text-sm text-ink-soft">
             {books.length === 0
-              ? "Titles published in the CrossField Books Admin panel appear here immediately."
+              ? "Forthcoming peer-reviewed monographs, textbooks, edited volumes, and E-Books will appear in this catalogue once published."
               : "Try clearing your search query or switching the category filter."}
           </p>
           <div className="mt-6 flex justify-center gap-4">
@@ -132,12 +132,6 @@ function BooksCatalogInner() {
               className="border border-teal bg-teal px-5 py-2.5 text-sm font-medium text-paper hover:bg-teal-soft"
             >
               Submit a Book Proposal
-            </Link>
-            <Link
-              href="/admin/login/"
-              className="border border-ink-soft px-5 py-2.5 text-sm font-medium text-ink hover:border-teal hover:text-teal"
-            >
-              Admin Sign In
             </Link>
           </div>
         </div>

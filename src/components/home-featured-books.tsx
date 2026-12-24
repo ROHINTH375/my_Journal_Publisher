@@ -43,8 +43,8 @@ export default function HomeFeaturedBooks() {
         <p className="font-serif text-xl text-ink">Inaugural CrossField Books Catalogue Preparing</p>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
           CrossField Books is welcoming proposals for peer-reviewed research monographs, academic
-          textbooks, reference works, edited volumes, and open-access E-Books. New titles published
-          through our Book Publishing Admin appear here automatically.
+          textbooks, reference works, edited volumes, and open-access E-Books. Forthcoming scholarly
+          titles and E-Books will be featured in this catalogue upon publication.
         </p>
         <div className="mt-5 flex flex-wrap gap-4">
           <Link
