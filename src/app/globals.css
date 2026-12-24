@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf9f4;
+  --paper-alt: #f2ede1;
+  --ink: #1c1b1f;
+  --ink-soft: #625f68;
+  --ink-faint: #a29dab;
+  --teal: #5b3a99;
+  --teal-soft: #472d7a;
+  --burgundy: #a23b32;
+  --gold: #b5622a;
+  --rule: #e4ddcc;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-burgundy: var(--burgundy);
+  --color-gold: var(--gold);
+  --color-rule: var(--rule);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
+  --radius-3xl: 3px;
+  --radius-full: 3px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+::selection {
+  background-color: var(--teal);
+  color: var(--paper);
+}

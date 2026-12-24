@@ -1,0 +1,29 @@
+export const PUBLISHER_SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://publishers.crossfieldjournal.org"
+).replace(/\/+$/, "");
+
+export const JOURNAL_URL = (
+  process.env.NEXT_PUBLIC_JOURNAL_URL ?? "https://crossfieldjournal.org"
+).replace(/\/+$/, "");
+
+export const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL ?? "https://my-journal-be-y94d.onrender.com"
+).replace(/\/+$/, "");
+
+export const PUBLISHER_NAME = "CrossField Publishers";
+export const JOURNAL_FULL_TITLE = "Crossfield: A Journal of Interdisciplinary Research";
+export const CONTACT_EMAIL = "editor@crossfieldjournal.org";
+export const PUBLISHER_LOCATION = "Salem district, Tamil Nadu, India";
+export const PUBLISHER_ESTABLISHED = "21 December 2026";
+export const PUBLISHER_NIC = "NIC 58132 — Publishing of journals and periodicals";
+
+export function absoluteUrl(path: string = ""): string {
+  const trimmed = path.replace(/^\/+|\/+$/g, "");
+  return trimmed ? `${PUBLISHER_SITE_URL}/${trimmed}/` : `${PUBLISHER_SITE_URL}/`;
+}
+
+export function resolveFileUrl(fileUrl?: string | null): string | null {
+  if (!fileUrl) return null;
+  if (/^https?:\/\//i.test(fileUrl)) return fileUrl;
+  return `${API_URL}${fileUrl.startsWith("/") ? "" : "/"}${fileUrl}`;
+}
