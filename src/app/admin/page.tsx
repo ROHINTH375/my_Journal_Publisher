@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import Container from "@/components/container";
+import { PageLoadingSkeleton } from "@/components/loading-skeleton";
 import {
   BOOK_CATEGORIES,
   BOOK_FORMATS,
@@ -269,8 +270,8 @@ export default function PublisherBookAdminPage() {
 
   if (editor === undefined) {
     return (
-      <Container className="py-20">
-        <p className="font-mono text-xs text-ink-soft">Checking admin session…</p>
+      <Container>
+        <PageLoadingSkeleton rows={4} />
       </Container>
     );
   }
@@ -700,7 +701,11 @@ export default function PublisherBookAdminPage() {
         </h2>
 
         {loadingBooks ? (
-          <p className="mt-4 text-sm text-ink-soft">Loading books…</p>
+          <div className="mt-4 space-y-3" role="status" aria-label="Loading books">
+            {[0, 1, 2].map((idx) => (
+              <div key={idx} className="h-24 animate-pulse border border-rule bg-paper-alt/50" />
+            ))}
+          </div>
         ) : books.length === 0 ? (
           <p className="mt-4 border border-dashed border-rule p-8 text-center text-sm text-ink-soft">
             No books entered yet. Use the form above to publish your first E-Book.
