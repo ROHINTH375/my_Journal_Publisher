@@ -58,7 +58,7 @@ export default function JournalsDivisionPage() {
           </div>
           <div>
             <dt className="font-mono uppercase tracking-wide text-ink-soft">Publication Format</dt>
-            <dd className="mt-1 text-ink">Online Open Access (CC BY 4.0)</dd>
+            <dd className="mt-1 text-ink">Online Open Access (Quarterly · CC BY 4.0)</dd>
           </div>
           <div>
             <dt className="font-mono uppercase tracking-wide text-ink-soft">Editorial Contact</dt>
