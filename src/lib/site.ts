@@ -25,5 +25,10 @@ export function absoluteUrl(path: string = ""): string {
 export function resolveFileUrl(fileUrl?: string | null): string | null {
   if (!fileUrl) return null;
   if (/^https?:\/\//i.test(fileUrl)) return fileUrl;
-  return `${API_URL}${fileUrl.startsWith("/") ? "" : "/"}${fileUrl}`;
+  if (!fileUrl.startsWith("/")) return null;
+  return `${API_URL}${fileUrl}`;
+}
+
+export function safeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }

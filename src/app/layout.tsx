@@ -8,6 +8,7 @@ import {
   PUBLISHER_NAME,
   PUBLISHER_SITE_URL,
   absoluteUrl,
+  safeJsonLd,
 } from "@/lib/site";
 import "./globals.css";
 
@@ -92,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col bg-paper font-sans text-ink">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(ORGANIZATION_JSON_LD) }}
         />
         <PublisherHeader />
         <main className="flex-1">{children}</main>
