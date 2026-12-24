@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Book } from "@/lib/books-api";
 import { resolveFileUrl } from "@/lib/site";
 
@@ -12,11 +13,13 @@ export default function BookCoverCard({
 
   if (coverSrc) {
     return (
-      <div className="aspect-[3/4] w-full overflow-hidden border border-rule bg-paper-alt">
-        <img
+      <div className="relative aspect-[3/4] w-full overflow-hidden border border-rule bg-paper-alt">
+        <Image
           src={coverSrc}
           alt={`Cover of ${book.title}`}
-          className="h-full w-full object-cover"
+          fill
+          sizes="(max-width: 768px) 100vw, 320px"
+          className="object-cover"
         />
       </div>
     );

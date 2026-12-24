@@ -13,14 +13,12 @@ function BookDetailInner() {
   const slug = searchParams.get("slug") ?? "";
 
   const [book, setBook] = useState<Book | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedSlug, setLoadedSlug] = useState<string | null>(null);
   const [copied, setCopied] = useState<string>("");
+  const loading = Boolean(slug) && loadedSlug !== slug;
 
   useEffect(() => {
-    if (!slug) {
-      setLoading(false);
-      return;
-    }
+    if (!slug) return;
     let active = true;
     fetchPublishedBookBySlug(slug)
       .then((res) => {
@@ -30,7 +28,7 @@ function BookDetailInner() {
         if (active) setBook(null);
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (active) setLoadedSlug(slug);
       });
     return () => {
       active = false;

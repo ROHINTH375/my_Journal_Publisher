@@ -109,11 +109,35 @@ export default function PublisherBookAdminPage() {
   useEffect(() => {
     if (editor === null) {
       router.replace("/admin/login/");
-    } else if (editor) {
-      loadBooks();
+      return;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [editor]);
+    if (!editor) return;
+    let active = true;
+    adminFetch("/api/admin/books")
+      .then(async (res) => {
+        if (!active) return;
+        if (res.status === 401) {
+          router.replace("/admin/login/");
+          return;
+        }
+        if (!res.ok) throw new Error("Failed to load books");
+        setBooks(await res.json());
+      })
+      .catch((err) => {
+        if (active) {
+          setFeedback({
+            type: "err",
+            msg: err instanceof Error ? err.message : "Could not load book list.",
+          });
+        }
+      })
+      .finally(() => {
+        if (active) setLoadingBooks(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [editor, router]);
 
   function resetForm() {
     setEditingId(null);
