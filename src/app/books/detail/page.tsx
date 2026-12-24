@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import Container from "@/components/container";
 import BookCoverCard from "@/components/book-cover-card";
 import { fetchPublishedBookBySlug, type Book } from "@/lib/books-api";
-import { PUBLISHER_NAME, resolveFileUrl } from "@/lib/site";
+import { PUBLISHER_NAME, resolveFileUrl, safeExternalUrl } from "@/lib/site";
 
 function BookDetailInner() {
   const searchParams = useSearchParams();
@@ -63,6 +63,7 @@ function BookDetailInner() {
 
   const ebookHref = resolveFileUrl(book.ebookUrl);
   const epubHref = resolveFileUrl(book.epubUrl);
+  const licenseHref = safeExternalUrl(book.licenseUrl);
   const authorLine = book.authors.map((a) => a.name).join(", ");
   const apaCitation = `${authorLine} (${book.publicationYear}). ${book.title}${
     book.subtitle ? `: ${book.subtitle}` : ""
@@ -170,7 +171,20 @@ function BookDetailInner() {
             </div>
             <div>
               <dt className="font-mono uppercase text-ink-soft">License / Access</dt>
-              <dd className="mt-1 text-ink">{book.license}</dd>
+              <dd className="mt-1 text-ink">
+                {licenseHref ? (
+                  <a
+                    href={licenseHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-teal hover:underline"
+                  >
+                    {book.license}
+                  </a>
+                ) : (
+                  book.license
+                )}
+              </dd>
             </div>
           </dl>
 
