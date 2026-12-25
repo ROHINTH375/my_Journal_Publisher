@@ -86,6 +86,10 @@ export default function PublisherBookAdminPage() {
 
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; msg: string } | null>(null);
+  const [showPwModal, setShowPwModal] = useState(false);
+  const [pwForm, setPwForm] = useState({ currentPassword: "", newPassword: "" });
+  const [pwMsg, setPwMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [savingPw, setSavingPw] = useState(false);
 
   async function loadBooks() {
     setLoadingBooks(true);
@@ -268,6 +272,34 @@ export default function PublisherBookAdminPage() {
     router.replace("/admin/login/");
   }
 
+  async function handleChangePassword(e: FormEvent) {
+    e.preventDefault();
+    setPwMsg(null);
+    if (pwForm.newPassword.length < 10) {
+      setPwMsg({ ok: false, text: "Admin password must be at least 10 characters." });
+      return;
+    }
+    setSavingPw(true);
+    try {
+      const res = await adminFetch("/api/auth/me/password", {
+        method: "PATCH",
+        body: JSON.stringify(pwForm),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setPwMsg({ ok: false, text: data.msg || "Could not update password." });
+        return;
+      }
+      if (data.token) setStoredToken(data.token);
+      setPwForm({ currentPassword: "", newPassword: "" });
+      setPwMsg({ ok: true, text: "Password updated cleanly (older sessions signed out)." });
+    } catch {
+      setPwMsg({ ok: false, text: "Network error while changing password." });
+    } finally {
+      setSavingPw(false);
+    }
+  }
+
   if (editor === undefined) {
     return (
       <Container>
@@ -299,6 +331,16 @@ export default function PublisherBookAdminPage() {
           </Link>
           <button
             type="button"
+            onClick={() => {
+              setShowPwModal((v) => !v);
+              setPwMsg(null);
+            }}
+            className="border border-rule bg-paper-alt px-4 py-2 text-xs text-ink hover:border-teal hover:text-teal"
+          >
+            {showPwModal ? "Close Password" : "Change Password"}
+          </button>
+          <button
+            type="button"
             onClick={handleLogout}
             className="border border-rule bg-paper-alt px-4 py-2 text-xs text-ink-soft hover:border-burgundy hover:text-burgundy"
           >
@@ -306,6 +348,51 @@ export default function PublisherBookAdminPage() {
           </button>
         </div>
       </div>
+
+      {showPwModal ? (
+        <form
+          onSubmit={handleChangePassword}
+          className="mt-6 grid gap-3 border border-rule bg-paper-alt/50 p-5 sm:grid-cols-3 sm:items-end"
+        >
+          <div>
+            <label className="block font-mono text-[11px] uppercase text-ink-soft">
+              Current Password
+            </label>
+            <input
+              type="password"
+              required
+              value={pwForm.currentPassword}
+              onChange={(e) => setPwForm((f) => ({ ...f, currentPassword: e.target.value }))}
+              className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink"
+            />
+          </div>
+          <div>
+            <label className="block font-mono text-[11px] uppercase text-ink-soft">
+              New Password (min. 10 chars)
+            </label>
+            <input
+              type="password"
+              required
+              minLength={10}
+              value={pwForm.newPassword}
+              onChange={(e) => setPwForm((f) => ({ ...f, newPassword: e.target.value }))}
+              className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={savingPw}
+            className="border border-teal bg-teal px-4 py-2 text-xs font-medium text-paper hover:bg-teal-soft disabled:opacity-60"
+          >
+            {savingPw ? "Updating…" : "Update Admin Password"}
+          </button>
+          {pwMsg ? (
+            <p className={`sm:col-span-3 text-xs ${pwMsg.ok ? "text-teal" : "text-burgundy"}`}>
+              {pwMsg.text}
+            </p>
+          ) : null}
+        </form>
+      ) : null}
 
       {feedback ? (
         <div
