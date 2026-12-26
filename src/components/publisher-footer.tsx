@@ -147,7 +147,7 @@ export default function PublisherFooter() {
             </span>
           </Link>
           <p className="text-center text-xs text-ink-faint sm:text-right">
-            &copy; {new Date().getFullYear()} {PUBLISHER_NAME}. Udyam-registered scholarly publishing enterprise.
+            &copy; {new Date().getFullYear()} {PUBLISHER_NAME}. Independent scholarly publishing house.
           </p>
         </Container>
       </div>

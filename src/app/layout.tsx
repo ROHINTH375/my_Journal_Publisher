@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     template: `%s — ${PUBLISHER_NAME}`,
   },
   description:
-    "CrossField Publishers is an independent Udyam-registered scholarly publishing enterprise operating CrossField Journals and CrossField Books.",
+    "CrossField Publishers is an independent scholarly publishing house operating CrossField Journals and CrossField Books.",
   openGraph: {
     type: "website",
     siteName: PUBLISHER_NAME,

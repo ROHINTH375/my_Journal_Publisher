@@ -5,27 +5,27 @@ import {
   CONTACT_EMAIL,
   JOURNAL_FULL_TITLE,
   JOURNAL_URL,
+  PUBLISHER_ACTIVITY,
   PUBLISHER_ESTABLISHED,
   PUBLISHER_LOCATION,
   PUBLISHER_NAME,
-  PUBLISHER_NIC,
 } from "@/lib/site";
 
 const METRICS = [
   { value: "21 Dec 2026", label: "Established" },
-  { value: "Udyam Micro", label: "Registered Enterprise" },
-  { value: "NIC 58132", label: "Journals & Periodicals" },
-  { value: "Salem, India", label: "Registered Location" },
+  { value: "CC BY 4.0", label: "Open Access Journals" },
+  { value: "2 Divisions", label: "Journals & Books" },
+  { value: "Salem, India", label: "Location" },
 ];
 
 const CORPORATE_FACTS = [
   { label: "Publisher Name", value: PUBLISHER_NAME },
   {
-    label: "Legal Registration",
-    value: `Sole proprietorship established ${PUBLISHER_ESTABLISHED}; Udyam Micro Enterprise registration issued 22 December 2026.`,
+    label: "Legal Structure",
+    value: `Independent scholarly publishing proprietorship established ${PUBLISHER_ESTABLISHED}.`,
   },
-  { label: "Registered Location", value: PUBLISHER_LOCATION },
-  { label: "Primary Activity", value: PUBLISHER_NIC },
+  { label: "Location", value: PUBLISHER_LOCATION },
+  { label: "Primary Activity", value: PUBLISHER_ACTIVITY },
   { label: "Flagship Journal", value: `${JOURNAL_FULL_TITLE} (${JOURNAL_URL}/)` },
   {
     label: "Publishing Divisions",
@@ -69,7 +69,7 @@ export default function PublisherHomePage() {
             Publishing trustworthy interdisciplinary journals and academic books.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
-            {PUBLISHER_NAME} is an Udyam-registered academic publishing enterprise dedicated to
+            {PUBLISHER_NAME} is an independent academic publishing house dedicated to
             transparent editorial workflows, open-access research dissemination, scholarly
             monographs, and digital E-Book publishing.
           </p>

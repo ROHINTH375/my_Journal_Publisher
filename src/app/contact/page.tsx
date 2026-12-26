@@ -35,9 +35,9 @@ export default function ContactPage() {
           <dl className="mt-5 space-y-3 text-sm text-ink-soft">
             <div>
               <dt className="font-mono text-[11px] uppercase tracking-wide text-ink-soft">
-                Registration
+                Publishing Status
               </dt>
-              <dd className="text-ink">Udyam Micro Enterprise (NIC 58132 · Est. 21 Dec 2026)</dd>
+              <dd className="text-ink">Independent Scholarly Publisher (Est. 21 Dec 2026)</dd>
             </div>
             <div>
               <dt className="font-mono text-[11px] uppercase tracking-wide text-ink-soft">

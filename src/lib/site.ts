@@ -15,7 +15,8 @@ export const JOURNAL_FULL_TITLE = "Crossfield: A Journal of Interdisciplinary Re
 export const CONTACT_EMAIL = "editor@crossfieldjournal.org";
 export const PUBLISHER_LOCATION = "Salem district, Tamil Nadu, India";
 export const PUBLISHER_ESTABLISHED = "21 December 2026";
-export const PUBLISHER_NIC = "NIC 58132 — Publishing of journals and periodicals";
+export const PUBLISHER_ACTIVITY =
+  "Publishing of peer-reviewed scholarly journals, monographs, and academic books";
 
 export function absoluteUrl(path: string = ""): string {
   const trimmed = path.replace(/^\/+|\/+$/g, "");
