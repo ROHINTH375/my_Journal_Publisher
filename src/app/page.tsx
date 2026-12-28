@@ -15,7 +15,7 @@ const METRICS = [
   { value: "21 Dec 2026", label: "Established" },
   { value: "CC BY 4.0", label: "Open Access Journals" },
   { value: "2 Divisions", label: "Journals & Books" },
-  { value: "Salem, India", label: "Location" },
+  { value: "Coimbatore, India", label: "Location" },
 ];
 
 const CORPORATE_FACTS = [

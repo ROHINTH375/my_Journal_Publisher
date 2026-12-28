@@ -23,7 +23,7 @@ const ORGANIZATION_JSON_LD = {
   foundingDate: "2026-12-21",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Salem",
+    addressLocality: "Coimbatore",
     addressRegion: "Tamil Nadu",
     addressCountry: "IN",
   },
